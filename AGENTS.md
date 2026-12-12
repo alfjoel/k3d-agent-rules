@@ -1,7 +1,7 @@
 # Reglas compartidas de K3D (versión condensada para Cursor)
 
 Estas reglas aplican a todos los proyectos K3D. Lo específico de un proyecto, y cualquier excepción, va en el `CLAUDE.md` de ese proyecto; si ahí se declara una excepción explícita, manda la del proyecto.
-Este archivo condensa `.claude/rules/*.md`. Si cambias una regla, cámbiala en los dos lugares.
+Este archivo condensa `rules/*.md`. Si cambias una regla, cámbiala en `rules/`, en `CLAUDE.md` y aquí.
 
 ## Puertas de calidad en C#
 
@@ -12,7 +12,7 @@ Las puertas hacen verificable el trabajo, no solo plausible. Mismos umbrales par
   dotnet test --collect:"XPlat Code Coverage"
   python3 tools/gates/crap.py 5000
   ```
-- **Dryer:** `jscpd src --format csharp`. Solo fallan los duplicados que tocan archivos cambiados en la rama; los viejos son deuda y no bloquean.
+- **Dryer:** `jscpd src --format csharp`, comparando contra `origin/<rama base>` (normalmente `origin/main`). Solo fallan los duplicados que tocan archivos cambiados en la rama; los viejos son deuda y no bloquean.
 - **Mutator:** Stryker.NET con la configuración de `tools/gates/`, **siempre** con `dotnet stryker --concurrency 8`. Sin ese límite satura el trabajador y el despachador corta la tarea.
 - Mutation score mínimo de 80% en el código nuevo. Justifica cada mutante sobreviviente en el resumen de la tarea: equivalente, o no vale la pena cubrirlo y por qué.
 - Dónde Stryker no puede correr, o un módulo con puertas propias, se declara en el `CLAUDE.md` del proyecto.
@@ -51,7 +51,7 @@ Las puertas hacen verificable el trabajo, no solo plausible. Mismos umbrales par
 
 - Empieza toda tarea con `git fetch origin` y parte de `origin/main` (o de la rama base del proyecto).
 - Trabaja en la rama que te asigna el trabajador (hoy `agenthub/<id de tarea>`). No crees ni renombres ramas. Nunca trabajes directo en `main`.
-- Commits en Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`).
+- Commits en Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`); asunto de máximo 72 caracteres, en imperativo.
 - Nunca fusiones a `main`, nunca hagas force push. La fusión la revisa una persona.
 
 ## Banco de conocimiento
