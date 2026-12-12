@@ -6,7 +6,7 @@ Aplican a todos los proyectos K3D. Lo específico de un proyecto vive en el `CLA
 ## Contenido
 
 - `CLAUDE.md`: entrada para Claude Code; apunta a cada archivo de reglas.
-- `.claude/rules/*.md`: una regla por tema (puertas de calidad C#, frontend, EF Core, API, ramas).
+- `.claude/rules/*.md`: una regla por tema (puertas de calidad C#, frontend, EF Core, API, ramas, banco de conocimiento).
 - `AGENTS.md`: las mismas reglas condensadas en un solo archivo, para Cursor, que no lee `.claude/rules/`.
 
 ## Dónde vive en cada trabajador
@@ -29,7 +29,7 @@ CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 claude --add-dir /opt/agenthub/ag
 
 ## Cómo proponer un cambio
 
-1. Crea una rama `agente/<tema>` (o una rama propia si eres persona).
+1. Si eres agente, trabaja en la rama que te asigna el trabajador; si eres persona, crea una rama propia.
 2. Cambia la regla en `.claude/rules/` **y** su versión condensada en `AGENTS.md`, para que no se desalineen.
 3. Mantén cada archivo de reglas por debajo de 200 líneas y `CLAUDE.md` por debajo de 60.
 4. Commits en Conventional Commits (`docs:`, `chore:`…).

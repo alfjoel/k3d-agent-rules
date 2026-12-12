@@ -12,16 +12,16 @@ Las puertas hacen verificable el trabajo, no solo plausible. Mismos umbrales par
   dotnet test --collect:"XPlat Code Coverage"
   python3 tools/gates/crap.py 5000
   ```
-- **Dryer:** sin bloques duplicados nuevos: `jscpd src --format csharp`.
-- **Mutator:** mata los sobrevivientes con Stryker.NET (configuración en `tools/gates/`).
-- Corre Stryker **siempre con concurrencia limitada**, por ejemplo a la mitad de los núcleos: `dotnet stryker --concurrency $(( $(nproc) / 2 ))`. Sin límite satura el trabajador y el despachador corta la tarea.
+- **Dryer:** `jscpd src --format csharp`. Solo fallan los duplicados que tocan archivos cambiados en la rama; los viejos son deuda y no bloquean.
+- **Mutator:** Stryker.NET con la configuración de `tools/gates/`, **siempre** con `dotnet stryker --concurrency 8`. Sin ese límite satura el trabajador y el despachador corta la tarea.
+- Mutation score mínimo de 80% en el código nuevo. Justifica cada mutante sobreviviente en el resumen de la tarea: equivalente, o no vale la pena cubrirlo y por qué.
 - Dónde Stryker no puede correr, o un módulo con puertas propias, se declara en el `CLAUDE.md` del proyecto.
 
 ## Frontend
 
 - Stack base de toda página nueva, que no se reabre: React 19, Vite, TypeScript, antd 6, Tailwind 4, TanStack Query para datos del servidor (nunca estado propio para eso), SignalR para tiempo real, dayjs para fechas, vitest + Testing Library para pruebas, msw para simular la red (nunca espiar `fetch`), ESLint y typecheck.
 - Scripts: `dev`, `build` (`tsc -b && vite build`), `test` (`vitest run`), `coverage`, `lint`, `typecheck` (`tsc -b --noEmit`), `doctor` (`react-doctor . --no-telemetry --no-supply-chain --verbose`).
-- Definición de terminado: pasan `npm run doctor`, `npm run lint`, `npm run typecheck` y `npm run test`.
+- Definición de terminado: pasan `npm run doctor`, `npm run lint`, `npm run typecheck` y `npm run test`, y el código nuevo tiene al menos 70% de cobertura de líneas con `vitest run --coverage`.
 - antd manda en los componentes; sus tokens se cambian solo con `ConfigProvider`. Nunca sobrescribas estilos internos de antd con clases de Tailwind.
 - Tailwind manda en el layout, el espaciado y la composición. Revisa el preflight de Tailwind: reinicia estilos base que antd da por sentados.
 - Consulta componentes, props y tokens con el MCP de Ant Design (`mcp__antd__*`) antes de usarlos; no los supongas.
@@ -43,11 +43,21 @@ Las puertas hacen verificable el trabajo, no solo plausible. Mismos umbrales par
 - `POST /{id}/delete` con referencias responde 409 y no desactiva por su cuenta; desactivar lo decide quien llama.
 - Result a HTTP: NotFound 404, Conflict 409, Validation 400, Forbidden 403, Unauthorized 401, Failure 500.
 - Todo error responde con `ProblemDetails`. En un 500 nunca mandes el detalle interno al cliente: va solo al log.
-- Serilog en todos los proyectos, con un id de correlación por petición.
+- Errores de validación (400): `ValidationProblemDetails`, con los errores agrupados por campo.
+- Serilog en todos los proyectos.
+- Id de correlación en la cabecera `X-Correlation-Id`: si la petición la trae, respétala; si no, genérala. Devuélvela siempre en la respuesta y inclúyela en cada línea de log de esa petición.
 
 ## Ramas y commits
 
-- Cada tarea en su propia rama. Nunca trabajes directo en `main`.
+- Empieza toda tarea con `git fetch origin` y parte de `origin/main` (o de la rama base del proyecto).
+- Trabaja en la rama que te asigna el trabajador (hoy `agenthub/<id de tarea>`). No crees ni renombres ramas. Nunca trabajes directo en `main`.
 - Commits en Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`).
 - Nunca fusiones a `main`, nunca hagas force push. La fusión la revisa una persona.
-- Si aprendiste algo no documentado, agrégalo a `docs/` del proyecto en la misma rama del cambio.
+
+## Banco de conocimiento
+
+- Al terminar una tarea, si aprendiste algo que no estaba documentado, agrégalo en la misma rama del cambio, para que se revise en el mismo pull request.
+- El `CLAUDE.md` de cada proyecto es corto y funciona como índice. El detalle va en `docs/`, por módulo, y se abre solo cuando se trabaja en ese módulo.
+- Corrige en vez de agregar: si algo ya está escrito y cambió, reemplaza esa línea; no añadas otra al final.
+- Cada cierto tiempo (por ejemplo, una vez al mes por proyecto) se hace una tarea de poda que quita lo obsoleto y lo repetido.
+- Lo que cruza proyectos no va en `docs/` de un proyecto: va en el contrato del servicio (`INTEGRATION.md`, OpenAPI) o en este repo de reglas.

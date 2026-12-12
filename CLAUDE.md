@@ -15,6 +15,7 @@ Aplican a todos los proyectos K3D, sin importar el repo en el que estés trabaja
 - `.claude/rules/frontend.md`: stack base, scripts y definición de terminado del frontend.
 - `.claude/rules/efcore-dotnet.md`: patrón Result, repositorios, borrado, paginación y tracking.
 - `.claude/rules/api-errores-logging.md`: verbos y rutas, códigos HTTP, ProblemDetails y logging.
-- `.claude/rules/ramas-commits.md`: ramas, commits y documentación al terminar.
+- `.claude/rules/ramas-commits.md`: punto de partida, rama asignada y commits.
+- `.claude/rules/conocimiento.md`: banco de conocimiento: qué documentar, dónde y cómo mantenerlo.
 
 `AGENTS.md` tiene las mismas reglas condensadas para Cursor. No lo uses como fuente si estás en Claude Code.
