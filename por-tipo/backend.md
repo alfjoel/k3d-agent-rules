@@ -11,6 +11,7 @@ paths:
 - Prueba el comportamiento que ve quien llama, no la implementación.
 - Valida los datos donde entran. Quita complejidad y código muerto antes de agregar.
 - Aplica a lo que tocas; no reescribas código viejo solo por esto.
+- En un cambio grande, usa además el skill `/ub-mode` si está instalado, pero sin empujar a `main`.
 
 ## Puertas de calidad en C# (detalle: `rules/puertas-calidad-csharp.md`)
 
