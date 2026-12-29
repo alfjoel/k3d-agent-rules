@@ -1,7 +1,7 @@
 # Reglas compartidas de K3D (versión condensada para Cursor)
 
 Estas reglas aplican a todos los proyectos K3D. Lo específico de un proyecto, y cualquier excepción, va en el `CLAUDE.md` de ese proyecto; si ahí se declara una excepción explícita, manda la del proyecto.
-Este archivo condensa `rules/*.md`. Si cambias una regla, cámbiala en `rules/`, en `CLAUDE.md` y aquí.
+Este archivo condensa `rules/*.md`. Si cambias una regla, cámbiala en `rules/`, en su resumen (`CLAUDE.md` o `por-tipo/`) y aquí.
 
 ## Puertas de calidad en C#
 
