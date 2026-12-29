@@ -4,6 +4,14 @@ paths:
 ---
 # Reglas de backend de K3D (C# y .NET)
 
+## Método ub-mode de Uncle Bob (detalle: `rules/metodo-ub-mode.md`)
+
+- Primero que funcione: escribe la prueba que falla y haz el cambio más pequeño que la pase. Luego que quede bien: puertas de calidad y refactor sin cambiar el comportamiento.
+- Reproduce el error y corrige la causa, no el síntoma.
+- Prueba el comportamiento que ve quien llama, no la implementación.
+- Valida los datos donde entran. Quita complejidad y código muerto antes de agregar.
+- Aplica a lo que tocas; no reescribas código viejo solo por esto.
+
 ## Puertas de calidad en C# (detalle: `rules/puertas-calidad-csharp.md`)
 
 - Crapper: ningún método con CRAP 10 o más. Mide con `dotnet test --collect:"XPlat Code Coverage"` y `python3 tools/gates/crap.py 5000`. Si pasa, agrega pruebas o simplifica; nunca subas el umbral.

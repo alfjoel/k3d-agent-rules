@@ -3,6 +3,14 @@
 Estas reglas aplican a todos los proyectos K3D. Lo específico de un proyecto, y cualquier excepción, va en el `CLAUDE.md` de ese proyecto; si ahí se declara una excepción explícita, manda la del proyecto.
 Este archivo condensa `rules/*.md`. Si cambias una regla, cámbiala en `rules/`, en su resumen (`CLAUDE.md` o `por-tipo/`) y aquí.
 
+## Método ub-mode de Uncle Bob (backend)
+
+- Primero que funcione: escribe la prueba que falla y haz el cambio más pequeño que la pase. Luego que quede bien: puertas de calidad y refactor sin cambiar el comportamiento.
+- Reproduce el error y corrige la causa, no el síntoma.
+- Prueba el comportamiento que ve quien llama, no la implementación.
+- Valida los datos donde entran. Quita complejidad y código muerto antes de agregar.
+- Aplica a lo que tocas; no reescribas código viejo solo por esto.
+
 ## Puertas de calidad en C#
 
 Las puertas hacen verificable el trabajo, no solo plausible. Mismos umbrales para todos.
