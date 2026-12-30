@@ -7,7 +7,7 @@ Aplican a todos los proyectos K3D. Lo específico de un proyecto vive en el `CLA
 
 - `CLAUDE.md`: entrada para Claude Code. Trae condensado lo común a todo proyecto (menos de 200 líneas) y dice qué más leer según lo que se va a tocar.
 - `por-tipo/backend.md` y `por-tipo/frontend.md`: las reglas condensadas de cada tipo. Su encabezado `paths` dice con qué archivos se cargan solas.
-- `rules/*.md`: el detalle de cada tema (puertas de calidad C#, frontend, EF Core, API, ramas, banco de conocimiento). El agente lo lee a pedido.
+- `rules/*.md`: el detalle de cada tema (método ub-mode, puertas de calidad C#, frontend, EF Core, API, ramas, banco de conocimiento). El agente lo lee a pedido.
 - `AGENTS.md`: las mismas reglas condensadas en un solo archivo, para Cursor.
 
 ## Dónde vive en cada trabajador
